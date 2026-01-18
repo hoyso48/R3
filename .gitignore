@@ -1,0 +1,36 @@
+# This .gitignore is for the R3 workspace.
+# Goal: keep source/config/docs, ignore generated artifacts, run outputs, caches, and large data products.
+
+# --- Experiment / training artifacts ---
+outputs/
+wandb/
+
+# --- Preprocessed datasets / generated predictions ---
+processed_pianovam/
+pianovam_midi_preds/
+trans_res/
+
+# --- Generated binary data products ---
+*.pkl
+*.h5
+*.hdf5
+
+# --- Python cache / build artifacts ---
+**/__pycache__/
+**/*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Logs / editor temp files ---
+*.log
+*.tmp
+*.swp
+
+# --- OS files ---
+.DS_Store
+Thumbs.db
+

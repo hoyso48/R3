@@ -1,0 +1,93 @@
+# Conda environment for R3/PPAN
+# 
+# Create: conda env create -f environment.yml
+# Activate: conda activate r3_ppan
+# Update: conda env update -f environment.yml --prune
+#
+# ============================================================================
+# KNOWN ISSUES & FIXES (incorporated below):
+# ----------------------------------------------------------------------------
+# 1. moviepy: wandb.Video requires moviepy.editor (removed in v2.0+)
+#    Fix: moviepy<2.0
+#
+# 2. numpy: scipy, rach3datautils, ultralytics require numpy<2.0
+#    Fix: numpy>=1.23,<2.0 (specifically 1.26.4)
+#
+# 3. partitura: rach3datautils requires ~=1.4.1, DO NOT override
+#    Fix: Let rach3datautils install its own version
+#
+# 4. PyTorch CUDA: Must verify CUDA is recognized after install
+#    Fix: Post-install verification in setup_env.sh
+# ============================================================================
+
+name: r3_ppan
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+
+dependencies:
+  # Python version (as specified in env.example)
+  - python=3.11
+
+  # Core ML frameworks (PyTorch with CUDA 12.1)
+  - pytorch=2.5.1
+  - torchvision=0.20.1
+  - torchaudio
+  - pytorch-cuda=12.1
+
+  # Build tools
+  - cython
+  - setuptools
+  - pip
+
+  # Scientific computing
+  # NOTE: numpy version is critical - must be <2.0 for compatibility
+  - numpy>=1.23,<2.0
+  - scipy
+  - matplotlib
+  - pillow
+
+  # Video/Audio processing
+  - ffmpeg
+  - opencv
+
+  # HDF5
+  - h5py
+
+  # Pip dependencies (not available in conda or specific versions needed)
+  - pip:
+    # Git-based packages
+    - "git+https://github.com/neosatrapahereje/rach3datautils@main#egg=rach3datautils"
+    - "git+https://github.com/CPJKU/madmom.git#egg=madmom"
+    
+    # ML/DL libraries
+    - transformers[torch]==4.44.2
+    - accelerate==0.34.2
+    - timm
+    - wandb==0.17.9
+    
+    # NVIDIA DALI (CUDA 12.0)
+    - nvidia-dali-cuda120==1.41.0
+    
+    # Music/MIDI processing
+    - mido==1.3.2
+    # NOTE: partitura version is constrained by rach3datautils (~=1.4.1)
+    # Do NOT specify partitura here - let rach3datautils handle it
+    - mir_eval==0.7
+    
+    # Video processing
+    # CRITICAL: moviepy must be <2.0 for wandb.Video compatibility
+    # moviepy 2.x removed moviepy.editor module which wandb still uses
+    - "moviepy<2.0"
+    - imageio==2.35.1
+    - av==13.0.0
+    
+    # Object detection (for bounding box)
+    - ultralytics==8.2.91
+    
+    # Utilities
+    - tqdm==4.66.5
+    - python-dotenv==1.0.1
+    - pynvml
